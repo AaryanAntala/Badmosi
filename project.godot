@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 Px="*res://scripts/autoload/px.gd"
 Game="*res://scripts/autoload/game.gd"
 Audio="*res://scripts/autoload/audio.gd"
+Fx="*res://scripts/autoload/fx.gd"
 
 [display]
 
