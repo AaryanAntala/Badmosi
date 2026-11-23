@@ -1,12 +1,18 @@
 extends Node
 
-const SCREENS := {}
+const SCREENS := {
+	"title": "res://scripts/ui/title.gd",
+	"menu": "res://scripts/ui/main_menu.gd",
+}
 
 var world: Node2D
 var fx_layer: Node2D
 var ui: CanvasLayer
 var screen: Node = null
 var screen_name := ""
+var _mosaic: ColorRect
+var _flash: ColorRect
+var _busy := false
 var _frame: SubViewportContainer
 var _vp: SubViewport
 
@@ -39,10 +45,35 @@ func _ready() -> void:
 	ui.layer = 45
 	_vp.add_child(ui)
 
+	var top := CanvasLayer.new()
+	top.layer = 90
+	_vp.add_child(top)
+	_mosaic = _overlay_rect(load("res://shaders/mosaic.gdshader"))
+	_mosaic.visible = false
+	top.add_child(_mosaic)
+	_flash = ColorRect.new()
+	_flash.size = Vector2(Px.W, Px.H)
+	_flash.color = Color(1, 1, 1, 0)
+	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(_flash)
+
+	_swap("title", {})
+
+
+func _overlay_rect(sh: Shader) -> ColorRect:
+	var r := ColorRect.new()
+	r.size = Vector2(Px.W, Px.H)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	r.material = m
+	return r
 
 
 func change(name: String, args := {}) -> void:
-	_swap(name, args)
+	if _busy:
+		return
+	mosaic_transition(func(): _swap(name, args))
 
 
 func _swap(name: String, args: Dictionary) -> void:
@@ -61,6 +92,34 @@ func _swap(name: String, args: Dictionary) -> void:
 		s.setup(args)
 	world.add_child(s)
 	world.move_child(fx_layer, -1)
+
+
+func mosaic_transition(mid: Callable) -> void:
+	_busy = true
+	_mosaic.visible = true
+	var m: ShaderMaterial = _mosaic.material
+	var steps := [2.0, 4.0, 8.0, 16.0]
+	for b in steps:
+		m.set_shader_parameter("block", b)
+		await get_tree().create_timer(0.04).timeout
+	_flash.color = Color(Px.C.ink, 1.0)
+	mid.call()
+	await get_tree().process_frame
+	_flash.color = Color(1, 1, 1, 0)
+	steps.reverse()
+	for b in steps:
+		m.set_shader_parameter("block", b)
+		await get_tree().create_timer(0.04).timeout
+	_mosaic.visible = false
+	m.set_shader_parameter("block", 1.0)
+	Audio.play("door", 0.0, -8.0)
+	_busy = false
+
+
+func flash(color: Color, sec: float) -> void:
+	_flash.color = color
+	var tw := create_tween()
+	tw.tween_property(_flash, "color:a", 0.0, sec)
 
 
 func _fit_window() -> void:
