@@ -4,6 +4,7 @@ const SCREENS := {
 	"title": "res://scripts/ui/title.gd",
 	"menu": "res://scripts/ui/main_menu.gd",
 	"hub": "res://scripts/world/hub.gd",
+	"club": "res://scripts/club_room.gd",
 }
 
 var world: Node2D
