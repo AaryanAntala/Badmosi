@@ -9,6 +9,7 @@ var hud: Hud
 var game: Minigame = null
 var fight: Fight = null
 var phase := "intro"
+var fit_hold := 0.0
 var start_fight := false
 
 
@@ -92,15 +93,34 @@ func _start_minigame() -> void:
 		Audio.stop_music()
 
 
+func _process(delta: float) -> void:
+	if phase == "minigame" and game and game.can_flip():
+		if Game.fit_held():
+			fit_hold += delta
+			hud.hold_f = fit_hold
+			if fit_hold >= 1.0:
+				fit_hold = 0.0
+				hud.hold_f = 0.0
+				_flip_table()
+		else:
+			fit_hold = 0.0
+			hud.hold_f = 0.0
+
+
 func _flip_table() -> void:
 	phase = "flipping"
 	Audio.stop_music()
+	var ov := FitOverlay.new()
 	if game:
+		ov.capture = get_viewport().get_texture().get_image()
 		game.queue_free()
 		game = null
+	Game.main.ui.add_child(ov)
+	Audio.play("bleep", 0.0)
+	await get_tree().create_timer(0.35).timeout
 	Audio.play("crash", 0.0)
 	Fx.shake(3, 0.4)
-	await get_tree().create_timer(0.5).timeout
+	await ov.finished
 	_start_fight()
 
 
@@ -140,7 +160,7 @@ func _on_game_finished(won: bool, acc: float) -> void:
 		Audio.play("wrong", 0.0)
 		var cp := CardPages.new()
 		cp.pages = [CardPages.results_page("NOT QUITE", ["THE CLUB WAS NOT IMPRESSED.", "ACCURACY %d%%" % roundi(acc * 100)], false)]
-		cp.choices = ["TRY AGAIN", "FIGHT THEM INSTEAD", "BACK TO HUB"]
+		cp.choices = ["TRY AGAIN", "FLIP THE TABLE (FIGHT)", "BACK TO HUB"]
 		Game.main.ui.add_child(cp)
 		var c: int = await cp.chosen
 		if game:
@@ -250,3 +270,48 @@ func _detained_page(ci: Node2D, t: float) -> void:
 		y += 10
 	if t > 2.5:
 		Px.text_c(ci, "MAIL SENT. YOUR PHONE IS RINGING: MUMMY (14 MISSED CALLS)", Px.W / 2.0, 134, Px.C.gold)
+
+
+class FitOverlay extends Node2D:
+	signal finished
+	var capture: Image
+	var blocks := []
+	var t := 0.0
+
+	func _ready() -> void:
+		z_index = 70
+		if capture:
+			var b := 6
+			for y in range(Px.TOP, Px.H, b):
+				for x in range(0, Px.W, b):
+					var c := capture.get_pixel(mini(x + 2, capture.get_width() - 1), mini(y + 2, capture.get_height() - 1))
+					var v := Vector2(randf_range(-60, 60), randf_range(-140, -20))
+					blocks.append([Vector2(x, y), v, c, randf_range(0, 0.3)])
+
+	func _process(delta: float) -> void:
+		t += delta
+		if t > 0.35:
+			for bl in blocks:
+				if t - 0.35 > bl[3]:
+					bl[1].y += 420.0 * delta
+					bl[0] += bl[1] * delta
+		if t > 1.4:
+			finished.emit()
+			queue_free()
+		queue_redraw()
+
+	func _draw() -> void:
+		for bl in blocks:
+			draw_rect(Rect2(bl[0].round(), Vector2(6, 6)), bl[2])
+		var words := Game.fit_words()
+		var s := 32 if t > 0.1 else 16
+		var band := clampf(t / 0.1, 0.0, 1.0)
+		draw_rect(Rect2(0, 100 - 30 * band, Px.W, 60 * band), Color(Px.C.ink, 0.9))
+		draw_rect(Rect2(0, 100 - 30 * band, Px.W, 1), Px.C.red)
+		draw_rect(Rect2(0, 100 + 30 * band - 1, Px.W, 1), Px.C.red)
+		var w := Px.text_w(words, s)
+		var x := Px.W / 2.0 - w / 2.0
+		var y := 76.0 + (2 if int(t * 30) % 2 == 0 and t < 0.6 else 0)
+		Px.text(self, words, Vector2(x, y), Px.C.white, s)
+		CardPages.censor(self, Vector2(x + Px.text_w("F", s), y + 2), 3, t, s)
+		Px.text_c(self, Game.char_name() + " FLIPS THE TABLE!", Px.W / 2.0, 114, Px.C.gold)
