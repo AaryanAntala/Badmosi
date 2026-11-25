@@ -52,6 +52,8 @@ func _process(delta: float) -> void:
 				_start_attack()
 			elif buffer == "dodge" and dodge_cd <= 0.0:
 				_start_dodge(mv)
+			elif buffer == "special":
+				_try_special()
 		S.ATTACK:
 			var dur := 0.35 if combo == 3 else 0.25
 			if state_t > 0.05 and state_t < 0.16:
@@ -78,8 +80,8 @@ func _process(delta: float) -> void:
 
 
 func _read_input() -> void:
-	for a in ["attack", "dodge"]:
-		if Input.is_action_just_pressed(a):
+	for a in ["attack", "dodge", "special"]:
+		if Input.is_action_just_pressed(a) and not (a == "special" and fight == null):
 			buffer = a
 			buffer_t = 0.15
 	if Input.is_action_just_pressed("dash"):
@@ -128,9 +130,29 @@ func _apply_swing() -> void:
 			continue
 		if box.intersects(e.hurtbox()):
 			swing_hit[e] = true
-			e.take_hit(dmg, facing, combo == 3)
+			if e.take_hit(dmg, facing, combo == 3):
+				Game.add_hype(2 if combo == 3 and Game.ally("symphony") else 1)
 	if room and room.hit_prop(center() + facing * 12.0):
 		Fx.burst(center() + facing * 14.0, [Px.C.gold], 6, self, 5)
+
+
+func _try_special() -> void:
+	buffer = ""
+	if fight and fight.wifi_t > 0.0:
+		Fx.word("NO WIFI", center() + Vector2(0, -16), Px.C.steel)
+		Audio.play("back", 0.0)
+		return
+	if Game.hype < int(Game.SPECIAL.cost):
+		Fx.word("NEED HYPE", center() + Vector2(0, -16), Px.C.steel)
+		Audio.play("back", 0.0)
+		return
+	Game.add_hype(-int(Game.SPECIAL.cost))
+	Audio.play("special", 0.0)
+	Fx.word(Game.SPECIAL.name + "!", center() + Vector2(0, -18), Px.C.cyan)
+	Fx.flash(Color(Px.C.cyan, 0.4), 0.15)
+	for e in fight.enemies:
+		if not e.dead and e.position.distance_to(position) <= 48.0:
+			e.downscale(2.0)
 
 
 func take_hit(pct: float, dir: Vector2) -> bool:
