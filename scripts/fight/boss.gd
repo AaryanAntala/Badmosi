@@ -44,6 +44,7 @@ var phase := 1
 var reflect_t := 0.0
 var freeze_t := 0.0
 var freeze_hit := false
+var locked := false
 var summon_n := 1
 var bounce := 1.0
 var is_admin := false
@@ -111,10 +112,15 @@ func _process(delta: float) -> void:
 		freeze_t -= delta
 		if p.moved_this_frame and not freeze_hit:
 			freeze_hit = p.take_hit(8.0, Vector2.ZERO)
+	if locked and Game.hype < 5:
+		Game.hype = 10
+		Game.stats_changed.emit()
 	if not active or busy:
 		step_anim(delta, false)
 		return
 	if downscale_t > 0.0:
+		if locked:
+			_final_downscale()
 		step_anim(delta, false)
 		return
 	var to := p.position - position
@@ -131,7 +137,11 @@ func _process(delta: float) -> void:
 
 func _pick() -> String:
 	if is_admin:
-		return ["fan", "stamps"].pick_random()
+		if phase == 1:
+			return ["fan", "stamps"].pick_random()
+		if phase == 2:
+			return ["ring", "dash", "stamps"].pick_random()
+		return ["tiles", "fan", "ring", "dash", "hazard", "summon", "freeze"].pick_random()
 	return attacks.pick_random()
 
 
@@ -278,6 +288,10 @@ func take_hit(dmg: float, dir: Vector2, finisher: bool) -> bool:
 		Fx.word("REFLECTED!", center() + Vector2(0, -20), Px.C.white)
 		fight.player.take_hit(4.0, -dir)
 		return false
+	if locked:
+		Fx.word("DOWNSCALE IT!", center() + Vector2(0, -36), Px.C.cyan)
+		Audio.play("tick", 0.0)
+		return false
 	if guard_t > 0.0:
 		Fx.word("GUARD", center() + Vector2(0, -22), Px.C.steel)
 		Audio.play("tick", 0.0)
@@ -295,7 +309,9 @@ func take_hit(dmg: float, dir: Vector2, finisher: bool) -> bool:
 	if finisher:
 		Fx.word(Clubs.get_club(club).words.pick_random(), center() + Vector2(0, -22), Px.C.gold)
 		Fx.shake(2, 0.1)
-	if hp <= 0.0:
+	if is_admin:
+		_admin_phase()
+	if hp <= 0.0 and not locked:
 		die()
 	return true
 
@@ -311,6 +327,45 @@ func _shove() -> void:
 		p.knock = d.normalized() * 320.0
 		p.take_hit(3.0, d.normalized())
 	Fx.word(Clubs.get_club(club).words.pick_random(), center() + Vector2(0, -24), Px.C.white)
+
+
+func _admin_phase() -> void:
+	var f := hp / max_hp
+	if phase == 1 and f <= 0.66:
+		phase = 2
+		Fx.word("UPSCALE!", Vector2(Px.W / 2.0, 60), Px.C.red, 16)
+		Audio.play("special", 0.0)
+		sprite.scale = Vector2(2, 2)
+		he = Vector2(24, 6)
+		fight.banner("THE ADMIN UPSCALES ITSELF. BIGGER PIXELS!")
+	elif phase == 2 and f <= 0.33:
+		phase = 3
+		sprite.scale = Vector2(1, 1)
+		he = Vector2(12, 4)
+		Fx.word("REMIX!", Vector2(Px.W / 2.0, 60), Px.C.red, 16)
+		fight.banner("PHASE 3: EVERY CLUB'S MOVES, FASTER.")
+	if f <= 0.01:
+		hp = max_hp * 0.01
+		if not locked:
+			locked = true
+			busy = true
+			fight.banner("THE ADMIN IS LOCKED. USE DOWNSCALE (L) TO FINISH IT!")
+			Game.hype = 10
+			Game.stats_changed.emit()
+
+
+func downscale(sec: float) -> void:
+	downscale_t = sec
+	if locked:
+		_final_downscale()
+
+
+func _final_downscale() -> void:
+	if dead:
+		return
+	locked = false
+	hp = 0.0
+	die()
 
 
 func die() -> void:
