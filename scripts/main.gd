@@ -3,8 +3,10 @@ extends Node
 const SCREENS := {
 	"title": "res://scripts/ui/title.gd",
 	"menu": "res://scripts/ui/main_menu.gd",
+	"intro": "res://scripts/story/intro.gd",
 	"hub": "res://scripts/world/hub.gd",
 	"club": "res://scripts/club_room.gd",
+	"ending": "res://scripts/story/ending.gd",
 }
 
 var world: Node2D
