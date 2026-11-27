@@ -214,6 +214,9 @@ func _process(delta: float) -> void:
 		if gd.stop_t <= 0.0 and safe_t <= 0.0 and gd.position.distance_to(player.position) < 10.0:
 			_caught(gd)
 			return
+	if Input.is_action_just_pressed("special"):
+		_open_map()
+		return
 	if bump_cd > 0.0:
 		return
 	var mv := Game.move_vec()
@@ -253,6 +256,19 @@ func _room_v121() -> void:
 
 func _aikyam() -> Dictionary:
 	return {"hair": "ink", "skin": "skin3", "cloth": "lime", "shade": "green", "accent": "white", "pants": "navy"}
+
+
+func _open_map() -> void:
+	busy = true
+	player.input_enabled = false
+	var m := CampusMap.new()
+	m.hub = self
+	Game.main.ui.add_child(m)
+	overlay = m
+	Audio.play("select", 0.0)
+	await m.closed
+	overlay = null
+	_free()
 
 
 func _spawn_guards() -> void:
@@ -675,3 +691,61 @@ class BoardBg extends Node2D:
 		draw_rect(Rect2(0, 0, Px.W, Px.H), Color(Px.C.ink, 0.75))
 		Px.panel(self, Rect2(12, 50, Px.W - 24, 150), Px.C.night, Px.C.gold)
 		Px.text(self, "WALK INTO A DOOR TO OPEN ITS DIRECTORY. K: LEAVE", Vector2(24, 186), Px.C.steel)
+
+
+class CampusMap extends Node2D:
+	signal closed
+	var hub: Node
+	var tt := 0.0
+	var im: ImageTexture
+
+	func _ready() -> void:
+		z_index = 60
+		var img := Image.create_empty(MAP[0].length() * 4, MAP.size() * 4, false, Image.FORMAT_RGBA8)
+		for y in MAP.size():
+			for x in MAP[y].length():
+				img.fill_rect(Rect2i(x * 4, y * 4, 4, 4), _tile_col(MAP[y][x]))
+		im = ImageTexture.create_from_image(img)
+
+	func _tile_col(ch: String) -> Color:
+		if ch in FACADE:
+			return FACADE[ch].base.darkened(0.15)
+		if ch in BUILDINGS:
+			return Px.C.gold
+		match ch:
+			"j": return Px.C.orange.lerp(Px.C.sand, 0.35)
+			"p", ".": return Px.C.grey.lerp(Px.C.sand, 0.45)
+			"o", "F": return Px.C.cyan.darkened(0.25)
+			"f": return Color("a5573b")
+			"k", "v": return Color("2f5fae")
+			"q": return Px.C.sand.darkened(0.2)
+			"T", "z", "U", "h": return Px.C.jade
+			"x": return Px.C.brown
+			"@": return Px.C.white
+		if ch in FLAVOUR or ch == "W":
+			return Px.C.gold.darkened(0.3)
+		return Px.C.green
+
+	func _process(delta: float) -> void:
+		tt += delta
+		queue_redraw()
+		if tt > 0.2 and (Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("accept") or Input.is_action_just_pressed("pause") or Input.is_action_just_pressed("special")):
+			closed.emit()
+			queue_free()
+
+	func _draw() -> void:
+		draw_rect(Rect2(0, 0, Px.W, Px.H), Color(Px.C.ink, 0.85))
+		var o := Vector2(roundf((Px.W - im.get_width()) / 2.0), 30)
+		draw_texture(im, o)
+		for k in BUILDINGS:
+			var c: Vector2i = hub._find(k)
+			draw_rect(Rect2(o + Vector2(c) * 4, Vector2(4, 4)), Px.C.gold)
+		for l in [["ARYABHATTA", 25, 12], ["RAMANUJAN", 48, 19], ["VISVES.", 6, 16], ["LILAVATI", 16, 22],
+				["MPH", 22, 31], ["BHASKARA", 38, 31], ["GROUND", 50, 6], ["GATE", 40, 2]]:
+			Px.text_c(self, l[0], o.x + l[1] * 4 + 2, o.y + l[2] * 4 - 3, Px.C.white)
+		for gd in hub.guards:
+			draw_rect(Rect2(o + gd.position / 4.0 - Vector2(1, Px.TOP / 4.0 + 2), Vector2(3, 3)), Px.C.red)
+		if int(tt * 4.0) % 2 == 0:
+			draw_rect(Rect2(o + hub.player.position / 4.0 - Vector2(1, Px.TOP / 4.0 + 2), Vector2(3, 3)), Px.C.white)
+		Px.text_c(self, "CAMPUS MAP   YOU: WHITE   SECURITY: RED   DOORS: GOLD", Px.W / 2.0, 12, Px.C.gold)
+		Px.text_c(self, "L: CLOSE", Px.W / 2.0, Px.H - 10, Px.C.steel)
