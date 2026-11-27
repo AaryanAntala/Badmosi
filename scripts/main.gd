@@ -17,6 +17,7 @@ var screen_name := ""
 var _mosaic: ColorRect
 var _flash: ColorRect
 var _busy := false
+var _pause: CanvasLayer
 var _frame: SubViewportContainer
 var _vp: SubViewport
 
@@ -61,7 +62,22 @@ func _ready() -> void:
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(_flash)
 
-	_swap("title", {})
+	_pause = preload("res://scripts/ui/pause_menu.gd").new()
+	_vp.add_child(_pause)
+	var tap := PauseTap.new()
+	tap.main = self
+	_vp.add_child(tap)
+
+	var first := "title"
+	var args := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--screen="):
+			first = a.substr(9)
+		if a.begins_with("--club="):
+			args["id"] = a.substr(7)
+		if a == "--fight":
+			args["fight"] = true
+	_swap(first, args)
 
 
 func _overlay_rect(sh: Shader) -> ColorRect:
@@ -81,6 +97,7 @@ func change(name: String, args := {}) -> void:
 
 
 func _swap(name: String, args: Dictionary) -> void:
+	get_tree().paused = false
 	if screen:
 		screen.queue_free()
 		world.remove_child(screen)
@@ -144,3 +161,16 @@ func _fit_frame() -> void:
 	_frame.stretch_shrink = k
 	_frame.size = Vector2(Px.W * k, Px.H * k)
 	_frame.position = ((win - _frame.size) / 2.0).floor()
+
+
+func pausable() -> bool:
+	return screen_name in ["hub", "club", "intro"]
+
+
+class PauseTap extends Node:
+	var main: Node
+
+	func _unhandled_input(e: InputEvent) -> void:
+		if e.is_action_pressed("pause") and not get_tree().paused and main.pausable() and not main._busy:
+			get_viewport().set_input_as_handled()
+			main._pause.open()
