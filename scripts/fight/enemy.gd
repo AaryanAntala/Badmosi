@@ -4,10 +4,10 @@ extends Actor
 enum S { SPAWN, IDLE, CHASE, WINDUP, ATTACK, STAGGER, DEAD }
 
 const ARCH := {
-	"member": {"hp": 20, "speed": 48, "dmg": 8, "windup": 0.3, "value": 10},
-	"thrower": {"hp": 14, "speed": 44, "dmg": 7, "windup": 0.4, "value": 12},
-	"junior": {"hp": 6, "speed": 72, "dmg": 4, "windup": 0.25, "value": 4},
-	"coordinator": {"hp": 24, "speed": 34, "dmg": 6, "windup": 0.4, "value": 15},
+	"member": {"hp": 16, "speed": 42, "dmg": 6, "windup": 0.4, "value": 10},
+	"thrower": {"hp": 12, "speed": 38, "dmg": 5, "windup": 0.5, "value": 12},
+	"junior": {"hp": 5, "speed": 66, "dmg": 3, "windup": 0.3, "value": 4},
+	"coordinator": {"hp": 20, "speed": 30, "dmg": 5, "windup": 0.5, "value": 15},
 }
 
 var arch := "member"
