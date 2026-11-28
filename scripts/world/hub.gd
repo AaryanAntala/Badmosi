@@ -18,10 +18,10 @@ const MAP := [
 	"xgj.VVVVV.ggAAAAAAAAAAAAAAAAAAAAAAAAAAApj.RRRRRR2RRRRRR.jggx",
 	"xgj.VVVVV.ggAAAAAAAA1AAAAAAAAAAcAAAAAAApj.RRRRRRRRRRRRR.jggx",
 	"xgj.VVVVV.gpppppppppppppppppppppppppppppj.RRRRRRRRRRRRR.jggx",
-	"xgj.VVVVW.ppqqqqqqqqqppppppppppjjjjjjjjgj.RRRRRRRRRRRRR.jggx",
-	"xgj.VVVVV.pgqqqqqqqqqgggTggUUTgjkkkkkkkgj.cRRRRRRRRRRRR.jggx",
-	"xgj.VVVVV.pgqqqqqqqqqggggggUUggjKkkkkkkgj.RRRRRRRRRRRRb.jggx",
-	"xgj.VVVVV.pppppppppppppppppppppjkkkkkkkgj.RRRRRRRRRRRRR.jggx",
+	"xgj.VVVVW.pppppppppppppppppppppjjjjjjjjgj.RRRRRRRRRRRRR.jggx",
+	"xgj.VVVVV.qqqggTggggggggTggUUTgjkkkkkkkgj.cRRRRRRRRRRRR.jggx",
+	"xgj.VVVVV.qqqgggggTggggggggUUggjKkkkkkkgj.RRRRRRRRRRRRb.jggx",
+	"xgj.VVVVV.qqqppppppppppppppppppjkkkkkkkgj.RRRRRRRRRRRRR.jggx",
 	"xgjgIIIIIIIIIIIILIIIIIIIIIIIgggjkkkkkkkgj.RRRRRRRRRRRRR.jggx",
 	"xgjgIIIIIIIIIIIIIIIIIIIIIIIIgggjvvvvvvvgj.RRRRRRRRRRRRR.jggx",
 	"xgjgIIIIIIIIIIIIIIIIIIIIIIIIgggjYvvvvvvgj.RRRRRRRRRRRRR.jggx",
@@ -89,7 +89,7 @@ const LABELS := [
 	["MAIN GATE", 44.5, 0.25], ["START HERE", 33.0, 2.1], ["CANTEEN & TUCK SHOP", 36.5, 37.1], ["MESS", 37.5, 32.6],
 	["COFFEE COVE", 31.5, 16.6], ["COFFEE COVE", 42.0, 17.1], ["SHAPE UP GYM", 23.5, 35.6], ["AUDITORIUM", 48.5, 23.1],
 	["KOI POND", 25.5, 3.2], ["V121", 9.0, 16.4], ["SPORTS", 41.5, 5.0],
-	["THROWBALL", 16.5, 17.2], ["HEALTH CENTRE", 39.0, 35.3], ["PANINI BRIDGE", 3.5, 6.0],
+	["THROWBALL", 11.5, 19.2], ["HEALTH CENTRE", 39.0, 35.3], ["PANINI BRIDGE", 3.5, 6.0],
 ]
 
 var player: Player
