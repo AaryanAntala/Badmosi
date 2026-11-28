@@ -15,7 +15,7 @@ Circular No. 404 says fun is pending approval. Every club on campus is enforcing
 
 ## How to play
 
-Pick up where the title screen leaves off, then walk the campus. The map follows the campus Keep Fit board: the main gate beside the football and cricket ground, the fountain lawn, Aryabhatta, the Visvesvaraya and Lilavati hostels with the koi pond between them, the courts, and the MPH and Bhaskara block around one courtyard.
+Pick up where the title screen leaves off, then walk the campus. The map follows the campus Keep Fit board: the main gate beside the football and cricket ground, the koi pond lawn, Aryabhatta, the Visvesvaraya and Lilavati hostels with the throwball court in the corner between them, the courts, and the MPH and Bhaskara block around one courtyard.
 
 Walk into a door to see what is inside. Four doors hold clubs; the rest have something to say.
 

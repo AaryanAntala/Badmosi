@@ -5,8 +5,8 @@ const MAP := [
 	"xgggggggggjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjggTgggTgggTgggTgggx",
 	"xgggggggggjggggggggggggggggggggTggggggggjgffffffffffffffffTx",
 	"xgggggggggjggTggggggggggggggggggggggTgggjgffffffffffffffffgx",
-	"xgggggggggjgggggggggggggFFggggggggggggggjgffffffffffffffffgx",
-	"xgggggggggjgggggggggggggFFggggggggggggggjgffffffffffffffffTx",
+	"xgggggggggjggggggggggOooooooooggggggggggjgffffffffffffffffgx",
+	"xgggggggggjggggggggggOooooooooggggggggggjgffffffffffffffffTx",
 	"xgggggggggjgggggggnggggggggggg?gggggggggj5ffffffffffffffffgx",
 	"ZgggggggggjgggggggggTgggggggggggggggggggjgffffffffffffffffgx",
 	"xgggggggggjgggggggggggggggggggggggggggggjgffffffffffffffffgx",
@@ -18,22 +18,22 @@ const MAP := [
 	"xgj.VVVVV.ggAAAAAAAAAAAAAAAAAAAAAAAAAAApj.RRRRRR2RRRRRR.jggx",
 	"xgj.VVVVV.ggAAAAAAAA1AAAAAAAAAAcAAAAAAApj.RRRRRRRRRRRRR.jggx",
 	"xgj.VVVVV.gpppppppppppppppppppppppppppppj.RRRRRRRRRRRRR.jggx",
-	"xgj.VVVVW.pppppppppppppppppppppjjjjjjjjgj.RRRRRRRRRRRRR.jggx",
-	"xgj.VVVVV.pgTgggggOooooooooUUTgjkkkkkkkgj.cRRRRRRRRRRRR.jggx",
-	"xgj.VVVVV.pgggTgggOooooooooUUggjKkkkkkkgj.RRRRRRRRRRRRb.jggx",
+	"xgj.VVVVW.ppqqqqqqqqqppppppppppjjjjjjjjgj.RRRRRRRRRRRRR.jggx",
+	"xgj.VVVVV.pgqqqqqqqqqgggTggUUTgjkkkkkkkgj.cRRRRRRRRRRRR.jggx",
+	"xgj.VVVVV.pgqqqqqqqqqggggggUUggjKkkkkkkgj.RRRRRRRRRRRRb.jggx",
 	"xgj.VVVVV.pppppppppppppppppppppjkkkkkkkgj.RRRRRRRRRRRRR.jggx",
 	"xgjgIIIIIIIIIIIILIIIIIIIIIIIgggjkkkkkkkgj.RRRRRRRRRRRRR.jggx",
 	"xgjgIIIIIIIIIIIIIIIIIIIIIIIIgggjvvvvvvvgj.RRRRRRRRRRRRR.jggx",
 	"xgjgIIIIIIIIIIIIIIIIIIIIIIIIgggjYvvvvvvgj.RRRRRRRRRRRRR.jggx",
 	"xgjjjjjjjjjjjjjjgggggggggggggggjvvvvvvvgj.RRRRRR0RRRRRR.jggx",
 	"xggzggggzggggzgj...............jvvvvvvvgj...............jggx",
-	"xgggqqqqqqqqqggj...............j.......gjjjjjjjjjjjjjjjjjggx",
-	"xgggqqqqqqqqqggj........T......j...?...g........gggggggggggx",
-	"xgggqqqqqqqqqggj...............j.......g........gggg?ggggggx",
+	"xggggggggggggggj...............j.......gjjjjjjjjjjjjjjjjjggx",
+	"xggggggggggggggj........T......j...?...g........gggggggggggx",
+	"xggggggggggggggj...............j.......g........gggg?ggggggx",
 	"xggzgggggggggzgj...............jjjjjjjjjjjjjjjjjjggggggggggx",
 	"xggggggggggggggjHHHHHHHHHHHHH...BBBBBBBBBBBBBBBgjggggggggggx",
 	"xggggggggggggggjHHHHHHHHHHHHH...BBBBBBBBBBBBBBBgjggggggggggx",
-	"xggggggggggggggjHHHHHHH3HHH7H...BBBBBMBBuBBBBBBgjggggggggggx",
+	"xggggggggggggggjHHHHHHH3HHH7H...BBBBBMBBBBBBBBBgjggggggggggx",
 	"xggggggggTgggggjHHHHH.....................BBBBBgjgggTggggggx",
 	"xggggggggggggggjHHHHH.....................BBBBBgjggggggggggx",
 	"xggggggggggggggjHHHHG.....................QBBBBgjggggggggggx",
@@ -68,10 +68,9 @@ const FLAVOUR := {
 	"b": ["BADMINTON & TT HALL", "SHUTTLES STUCK IN THE ROOF: 37. NOBODY HAS A LADDER."],
 	"L": ["LILAVATI HOSTEL", "GIRLS' HOSTEL. NO CLUBS IN HERE. THE GYM INSIDE HAS NO QUEUE."],
 	"Z": ["PANINI BRIDGE", "THE WALKWAY TO PANINI HOSTEL. THE ADMIN PUT A TURNSTILE ON IT."],
-	"u": ["TUCK SHOP", "MAGGI, CHIPS, AND A PRINTER THAT WORKS ON TUESDAYS."],
 	"Q": ["HEALTH CENTRE", "THE DOCTOR PRESCRIBES CROCIN. FOR EVERYTHING."],
 	"U": ["THE BIG TREE", "EVERY BATCH HAS CARVED ITS NAME HERE. THE ADMIN FINED THE TREE."],
-	"$": ["BHASKARA CANTEEN", "ANNA: CHAI? CHAI. ALWAYS CHAI. OPEN TILL 2 AM, CIRCULAR OR NO CIRCULAR."],
+	"$": ["CANTEEN & TUCK SHOP", "ANNA: CHAI? MAGGI? CHIPS? ALWAYS CHAI. OPEN TILL 2 AM, CIRCULAR OR NO CIRCULAR."],
 	"c": ["COFFEE COVE", "COLD COFFEE MAKES YOU FAST. ALLEGEDLY."],
 }
 const WALLS := {"A": "tan", "R": "steel", "V": "olive", "I": "teal", "H": "slate", "B": "orange", "x": "brown"}
@@ -87,10 +86,10 @@ const LABELS := [
 	["ARYABHATTA", 25.5, 13.1], ["RAMANUJAN", 48.5, 19.3], ["VISVESVARAYA", 6.5, 13.4], ["(HOSTEL)", 6.5, 14.4],
 	["LILAVATI HOSTEL", 16.0, 22.1], ["MPH", 22.5, 30.6], ["BHASKARA", 38.5, 30.6], ["COURTYARD", 31.5, 35.3],
 	["FOOTBALL & CRICKET", 50.0, 3.0], ["BASKETBALL", 35.5, 18.1], ["VOLLEY/TENNIS", 35.5, 24.6],
-	["MAIN GATE", 44.5, 0.25], ["START HERE", 33.0, 2.1], ["CANTEEN", 36.5, 37.1], ["MESS", 37.5, 32.6],
+	["MAIN GATE", 44.5, 0.25], ["START HERE", 33.0, 2.1], ["CANTEEN & TUCK SHOP", 36.5, 37.1], ["MESS", 37.5, 32.6],
 	["COFFEE COVE", 31.5, 16.6], ["COFFEE COVE", 42.0, 17.1], ["SHAPE UP GYM", 23.5, 35.6], ["AUDITORIUM", 48.5, 23.1],
-	["KOI POND", 22.5, 16.6], ["V121", 9.0, 16.4], ["SPORTS", 41.5, 5.0],
-	["THROWBALL", 8.5, 25.2], ["TUCK SHOP", 40.5, 33.1], ["HEALTH CENTRE", 39.0, 35.3], ["PANINI BRIDGE", 3.5, 6.0],
+	["KOI POND", 25.5, 3.2], ["V121", 9.0, 16.4], ["SPORTS", 41.5, 5.0],
+	["THROWBALL", 16.5, 17.2], ["HEALTH CENTRE", 39.0, 35.3], ["PANINI BRIDGE", 3.5, 6.0],
 ]
 
 var player: Player
@@ -177,7 +176,7 @@ func _check_unlocks() -> void:
 	if Game.cards.has("admin"):
 		return
 	if Clubs.all_beaten() and from != "admin":
-		_say([{"who": "8-BIT REPORTER", "text": "ALL FOUR CLUBS ARE FREE! THE ADMIN OFFICE IS OPEN: ARYABHATTA RECEPTION, BY THE FOUNTAIN LAWN.", "look": Clubs.get_club("eightbit").look}])
+		_say([{"who": "8-BIT REPORTER", "text": "ALL FOUR CLUBS ARE FREE! THE ADMIN OFFICE IS OPEN: ARYABHATTA RECEPTION, BEHIND THE KOI POND.", "look": Clubs.get_club("eightbit").look}])
 	elif Game.card_count() == 0 and from == "":
 		_say([{"who": Game.char_name(), "text": "FOUR CLUBS, ALL BRAINWASHED BY THE ADMIN. BEAT EACH ONE AT ITS OWN GAME TO FREE IT.", "look": Game.pix_look()},
 			{"who": "SECURITY", "text": "NO LOITERING ON THE PATHS, FRESHER. WE FINE.", "look": Guard.LOOK}])
@@ -345,7 +344,7 @@ func _bake() -> ImageTexture:
 		for x in MAP[y].length():
 			var ch: String = MAP[y][x]
 			var p := Vector2i(x * 16, y * 16)
-			im.blit_rect(grass if ch in "gT?nFfkv5oOUKYzqZ" else (path if ch == "p" else paving), full, p)
+			im.blit_rect(grass if ch in "gT?nfkv5oOUKYzqZ" else (path if ch == "p" else paving), full, p)
 			var wc := _wall_col(x, y)
 			if ch in WALLS or ch in BUILDINGS or ch in FLAVOUR or ch in "$cW":
 				if ch in FACADE:
@@ -430,14 +429,9 @@ func _bake() -> ImageTexture:
 	_court(im, _box("k"), Color("2f5fae"), false)
 	_court(im, _box("v"), Color("27509a"), true)
 	_court(im, _box("q"), Px.C.sand.darkened(0.2), true)
-	for q in [Vector2i(13, 18), Vector2i(15, 18), Vector2i(16, 19), Vector2i(17, 18)]:
+	for q in [Vector2i(22, 18), Vector2i(23, 19), Vector2i(25, 19), Vector2i(26, 18)]:
 		im.fill_rect(Rect2i(q * 16 + Vector2i(3, 4), Vector2i(10, 7)), Px.C.grey.lightened(0.2))
 		im.fill_rect(Rect2i(q * 16 + Vector2i(3, 10), Vector2i(10, 1)), Px.C.grey.darkened(0.3))
-	var f := _box("F")
-	_disc(im, f.get_center(), 15.0, Px.C.steel)
-	_disc(im, f.get_center(), 13.0, Px.C.blue)
-	_disc(im, f.get_center(), 4.0, Px.C.steel)
-	_disc(im, f.get_center(), 2.0, Px.C.mist)
 	var u := _box("U")
 	_disc(im, u.get_center() + Vector2i(0, 12), 9.0, Color(Px.C.dark, 0.35))
 	im.fill_rect(Rect2i(u.get_center() + Vector2i(-3, 0), Vector2i(6, 14)), Px.C.brown)
@@ -575,10 +569,6 @@ func _court(im: Image, r: Rect2i, floor: Color, net: bool) -> void:
 
 func _draw() -> void:
 	draw_texture(map_tex, Vector2(0, Px.TOP))
-	var fc := Vector2(_box("F").get_center()) + Vector2(0, Px.TOP)
-	for i in 6:
-		var a := t * 2.0 + i * TAU / 6.0
-		draw_rect(Rect2((fc + Vector2(cos(a), sin(a)) * (6.0 + 3.0 * sin(t * 3.0 + i))).round(), Vector2.ONE), Px.C.white)
 	var pond := _box("o")
 	for i in 5:
 		var run := t * (8.0 + i * 3.0) + i * 29.0
@@ -715,7 +705,7 @@ class CampusMap extends Node2D:
 		match ch:
 			"j": return Px.C.orange.lerp(Px.C.sand, 0.35)
 			"p", ".": return Px.C.grey.lerp(Px.C.sand, 0.45)
-			"o", "F": return Px.C.cyan.darkened(0.25)
+			"o": return Px.C.cyan.darkened(0.25)
 			"f": return Color("a5573b")
 			"k", "v": return Color("2f5fae")
 			"q": return Px.C.sand.darkened(0.2)
